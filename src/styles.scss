@@ -1,0 +1,23 @@
+@use './app/shared-design';
+@use './app/responsive';
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body { margin: 0; font-family: 'DM Sans', 'Segoe UI', sans-serif; background: #fff; color: #18334f; -webkit-font-smoothing: antialiased; }
+button, input, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button, a { touch-action: manipulation; }
+img { display: block; max-width: 100%; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #f1be46; outline-offset: 5px; }
+::selection { background: #b2e6fa; color: #072b58; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+
+/* Consistent alignment for informational paragraphs. */
+main p:not(.eyebrow, .form-title, .form-success):not(.hero p, .page-hero p, .institution-hero p, .hymn-text p, .contact-section p, .lightbox p, .video-card p) {
+  text-align: justify;
+  text-align-last: start;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}

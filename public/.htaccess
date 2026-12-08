@@ -1,0 +1,26 @@
+# Angular SPA, deployed at the domain/subdomain root.
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddType video/mp4 .mp4 .MP4
+RewriteEngine On
+
+# Do not intercept the separate PHP API.
+RewriteRule ^api(?:/|$) - [L]
+
+# Redirect only explicit legacy requests, not internal index rewrites.
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ /inicio [R=301,L]
+RewriteRule ^quienessomos\.html$ /nosotros [R=301,L]
+RewriteRule ^(historia|directorio|himno|primaria|secundaria|eventos|galeria|videos|contacto)\.html$ /$1 [R=301,L]
+
+# Explicit SPA routes take precedence over physical directories such as /videos.
+RewriteRule ^(inicio|nosotros|historia|directorio|himno|primaria|secundaria|eventos|galeria|videos|contacto)/?$ index.html [L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Missing assets must be 404, never HTML with status 200.
+RewriteRule ^(?:images|videos|assets)(?:/|$) - [R=404,L]
+RewriteRule \.[a-zA-Z0-9]+$ - [R=404,L]
+RewriteRule ^ index.html [L]

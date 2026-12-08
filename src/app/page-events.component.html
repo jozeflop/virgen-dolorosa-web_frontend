@@ -1,0 +1,9 @@
+<section class="events-hero" aria-labelledby="events-title">
+  <div class="container events-hero-layout">
+    <div class="events-hero-copy"><p class="eyebrow">VIDA INSTITUCIONAL</p><h1 id="events-title">Eventos</h1><p>Conoce los eventos que realizamos como comunidad educativa.</p></div>
+    <figure class="events-hero-photo"><img src="/images/actualizacion/foto-82.jpg" alt="Ceremonia de cambio de escolta" width="1600" height="901" fetchpriority="high"></figure>
+  </div>
+</section>
+<section class="section container events-section"><div class="section-heading"><div><p class="eyebrow">ACTIVIDADES DEL COLEGIO</p><h2>Momentos que construyen <span>comunidad.</span></h2></div></div><div class="events-grid">@for (event of events; track event.title; let index = $index) {<article class="event-card" [style.--event-delay]="index * 65 + 'ms'"><div class="event-photo"><img [src]="'/images/' + event.image" [alt]="event.title" loading="lazy"></div><div><time>{{ event.date }}</time><h3>{{ event.title }}</h3><p>{{ event.text }}</p><a routerLink="/contacto" class="text-link">Consultar <span>↗</span></a></div></article>}</div></section>
+
+

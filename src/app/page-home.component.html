@@ -1,0 +1,184 @@
+<section class="hero" aria-label="Conoce nuestra comunidad" (focusin)="focusing = true" (focusout)="focusing = false">
+  @for (item of slides; track item.image; let index = $index) {
+    <div class="hero-slide" [class.active]="slide === index" [attr.aria-hidden]="slide !== index" [inert]="slide !== index">
+      <img class="hero-photo" [src]="'/images/' + item.image" [alt]="item.caption" width="1200" height="800">
+      <div class="hero-shade"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow light"><span></span> {{ item.label }}</p>
+          <h1>{{ item.title }}<br><span>{{ item.accent }}</span></h1>
+          <p class="hero-description">{{ item.text }}</p>
+          <div class="hero-actions">
+            <div class="hero-level-picker" (focusout)="leaveLevels($event)" (keydown.escape)="closeLevels(levelTrigger); $event.stopPropagation()">
+              <button #levelTrigger type="button" class="button button-white hero-explore" [attr.aria-expanded]="levelsOpen && slide === index" [attr.aria-controls]="'hero-levels-' + index" (click)="levelsOpen = !levelsOpen"><svg aria-hidden="true"><use href="#book"></use></svg>Descubre tu camino</button>
+              <div class="hero-level-options" [id]="'hero-levels-' + index" [hidden]="!levelsOpen || slide !== index">
+                <a routerLink="/primaria" (click)="levelsOpen = false">Primaria</a>
+                <a routerLink="/secundaria" (click)="levelsOpen = false">Secundaria</a>
+              </div>
+            </div>
+            <a routerLink="/nosotros" class="hero-link hero-school">Nuestro colegio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</section>
+
+<section class="institution section container">
+  <div class="institution-photos"><img class="institution-main" src="/images/actualizacion/foto-28.jpg" alt="Acompañamiento en el aula de primaria" width="1600" height="1200" loading="lazy"><img class="institution-detail" src="/images/actualizacion/foto-158.jpg" alt="Reconocimiento a estudiantes del colegio" width="1600" height="901" loading="lazy"><div class="heritage"><span>Desde</span><strong>1956</strong><span>educando con valores</span></div><div class="photo-dots" aria-hidden="true"></div></div>
+  <div class="institution-copy"><p class="eyebrow">NUESTRA INSTITUCI&Oacute;N</p><h2>Educaci&oacute;n cat&oacute;lica para la <span>formaci&oacute;n integral.</span></h2><p>Somos una Instituci&oacute;n Educativa P&uacute;blica de Gesti&oacute;n Privada, dirigida por la congregaci&oacute;n franciscana. Desde 1956, formamos a ni&ntilde;as, ni&ntilde;os y adolescentes con conocimientos, valores y vocaci&oacute;n de servicio.</p><div class="identity-points"><span><svg><use href="#heart"></use></svg> Fe y valores</span><span><svg><use href="#book"></use></svg> Formaci&oacute;n integral</span><span><svg><use href="#leaf"></use></svg> Conciencia ambiental</span></div><a routerLink="/nosotros" class="text-link">Conoce qui&eacute;nes somos <span>&rarr;</span></a></div>
+</section>
+
+<section class="programs" aria-labelledby="programs-title">
+  <div class="container">
+    <p class="eyebrow">APRENDER HACIENDO</p>
+    <h2 id="programs-title">Nuestros <span>programas.</span></h2>
+    <div class="programs-grid">
+      <div class="program-group">
+        <h3>Naturaleza y producción</h3>
+        <ul>
+          <li>
+            <button type="button" class="program-action" id="program-trigger-0" [attr.aria-expanded]="expandedProgramIndex === 0" aria-controls="program-panel-0" (click)="toggleProgram(0)">
+              <span class="program-icon" aria-hidden="true"><svg><use href="#leaf"></use></svg></span>
+              <span>{{ programs[0].title }}</span>
+              <span class="program-more" [class.is-expanded]="expandedProgramIndex === 0" aria-hidden="true"></span>
+            </button>
+            <div class="program-panel" id="program-panel-0" role="region" aria-labelledby="program-trigger-0" [class.is-expanded]="expandedProgramIndex === 0" [attr.aria-hidden]="expandedProgramIndex !== 0" [inert]="expandedProgramIndex !== 0">
+              <div class="program-panel-inner"><div class="program-panel-content">
+                <p>{{ programs[0].description }}</p>
+              </div></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="program-action" id="program-trigger-1" [attr.aria-expanded]="expandedProgramIndex === 1" aria-controls="program-panel-1" (click)="toggleProgram(1)">
+              <span class="program-icon" aria-hidden="true"><svg><use href="#leaf"></use></svg></span>
+              <span>{{ programs[1].title }}</span>
+              <span class="program-more" [class.is-expanded]="expandedProgramIndex === 1" aria-hidden="true"></span>
+            </button>
+            <div class="program-panel" id="program-panel-1" role="region" aria-labelledby="program-trigger-1" [class.is-expanded]="expandedProgramIndex === 1" [attr.aria-hidden]="expandedProgramIndex !== 1" [inert]="expandedProgramIndex !== 1">
+              <div class="program-panel-inner"><div class="program-panel-content">
+                <p>{{ programs[1].description }}</p>
+              </div></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="program-action" id="program-trigger-2" [attr.aria-expanded]="expandedProgramIndex === 2" aria-controls="program-panel-2" (click)="toggleProgram(2)">
+              <span class="program-icon" aria-hidden="true"><svg><use href="#leaf"></use></svg></span>
+              <span>{{ programs[2].title }}</span>
+              <span class="program-more" [class.is-expanded]="expandedProgramIndex === 2" aria-hidden="true"></span>
+            </button>
+            <div class="program-panel" id="program-panel-2" role="region" aria-labelledby="program-trigger-2" [class.is-expanded]="expandedProgramIndex === 2" [attr.aria-hidden]="expandedProgramIndex !== 2" [inert]="expandedProgramIndex !== 2">
+              <div class="program-panel-inner"><div class="program-panel-content">
+                <p>{{ programs[2].description }}</p>
+              </div></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="program-action" id="program-trigger-3" [attr.aria-expanded]="expandedProgramIndex === 3" aria-controls="program-panel-3" (click)="toggleProgram(3)">
+              <span class="program-icon" aria-hidden="true"><svg><use href="#leaf"></use></svg></span>
+              <span>{{ programs[3].title }}</span>
+              <span class="program-more" [class.is-expanded]="expandedProgramIndex === 3" aria-hidden="true"></span>
+            </button>
+            <div class="program-panel" id="program-panel-3" role="region" aria-labelledby="program-trigger-3" [class.is-expanded]="expandedProgramIndex === 3" [attr.aria-hidden]="expandedProgramIndex !== 3" [inert]="expandedProgramIndex !== 3">
+              <div class="program-panel-inner"><div class="program-panel-content">
+                <p>{{ programs[3].description }}</p>
+              </div></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="program-action" id="program-trigger-4" [attr.aria-expanded]="expandedProgramIndex === 4" aria-controls="program-panel-4" (click)="toggleProgram(4)">
+              <span class="program-icon" aria-hidden="true"><svg><use href="#leaf"></use></svg></span>
+              <span>{{ programs[4].title }}</span>
+              <span class="program-more" [class.is-expanded]="expandedProgramIndex === 4" aria-hidden="true"></span>
+            </button>
+            <div class="program-panel" id="program-panel-4" role="region" aria-labelledby="program-trigger-4" [class.is-expanded]="expandedProgramIndex === 4" [attr.aria-hidden]="expandedProgramIndex !== 4" [inert]="expandedProgramIndex !== 4">
+              <div class="program-panel-inner"><div class="program-panel-content">
+                <p>{{ programs[4].description }}</p>
+              </div></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="program-group program-group-tech">
+        <h3>Tecnología y gestión</h3>
+        <ul>
+          <li>
+            <button type="button" class="program-action" id="program-trigger-5" [attr.aria-expanded]="expandedProgramIndex === 5" aria-controls="program-panel-5" (click)="toggleProgram(5)">
+              <span class="program-icon" aria-hidden="true"><svg><use href="#book"></use></svg></span>
+              <span>{{ programs[5].title }}</span>
+              <span class="program-more" [class.is-expanded]="expandedProgramIndex === 5" aria-hidden="true"></span>
+            </button>
+            <div class="program-panel" id="program-panel-5" role="region" aria-labelledby="program-trigger-5" [class.is-expanded]="expandedProgramIndex === 5" [attr.aria-hidden]="expandedProgramIndex !== 5" [inert]="expandedProgramIndex !== 5">
+              <div class="program-panel-inner"><div class="program-panel-content">
+                <p>{{ programs[5].description }}</p>
+              </div></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="program-action" id="program-trigger-6" [attr.aria-expanded]="expandedProgramIndex === 6" aria-controls="program-panel-6" (click)="toggleProgram(6)">
+              <span class="program-icon" aria-hidden="true"><svg><use href="#book"></use></svg></span>
+              <span>{{ programs[6].title }}</span>
+              <span class="program-more" [class.is-expanded]="expandedProgramIndex === 6" aria-hidden="true"></span>
+            </button>
+            <div class="program-panel" id="program-panel-6" role="region" aria-labelledby="program-trigger-6" [class.is-expanded]="expandedProgramIndex === 6" [attr.aria-hidden]="expandedProgramIndex !== 6" [inert]="expandedProgramIndex !== 6">
+              <div class="program-panel-inner"><div class="program-panel-content">
+                <p>{{ programs[6].description }}</p>
+              </div></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="program-action" id="program-trigger-7" [attr.aria-expanded]="expandedProgramIndex === 7" aria-controls="program-panel-7" (click)="toggleProgram(7)">
+              <span class="program-icon" aria-hidden="true"><svg><use href="#book"></use></svg></span>
+              <span>{{ programs[7].title }}</span>
+              <span class="program-more" [class.is-expanded]="expandedProgramIndex === 7" aria-hidden="true"></span>
+            </button>
+            <div class="program-panel" id="program-panel-7" role="region" aria-labelledby="program-trigger-7" [class.is-expanded]="expandedProgramIndex === 7" [attr.aria-hidden]="expandedProgramIndex !== 7" [inert]="expandedProgramIndex !== 7">
+              <div class="program-panel-inner"><div class="program-panel-content">
+                <p>{{ programs[7].description }}</p>
+              </div></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="program-action" id="program-trigger-8" [attr.aria-expanded]="expandedProgramIndex === 8" aria-controls="program-panel-8" (click)="toggleProgram(8)">
+              <span class="program-icon" aria-hidden="true"><svg><use href="#book"></use></svg></span>
+              <span>{{ programs[8].title }}</span>
+              <span class="program-more" [class.is-expanded]="expandedProgramIndex === 8" aria-hidden="true"></span>
+            </button>
+            <div class="program-panel" id="program-panel-8" role="region" aria-labelledby="program-trigger-8" [class.is-expanded]="expandedProgramIndex === 8" [attr.aria-hidden]="expandedProgramIndex !== 8" [inert]="expandedProgramIndex !== 8">
+              <div class="program-panel-inner"><div class="program-panel-content">
+                <p>{{ programs[8].description }}</p>
+              </div></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="program-action" id="program-trigger-9" [attr.aria-expanded]="expandedProgramIndex === 9" aria-controls="program-panel-9" (click)="toggleProgram(9)">
+              <span class="program-icon" aria-hidden="true"><svg><use href="#book"></use></svg></span>
+              <span>{{ programs[9].title }}</span>
+              <span class="program-more" [class.is-expanded]="expandedProgramIndex === 9" aria-hidden="true"></span>
+            </button>
+            <div class="program-panel" id="program-panel-9" role="region" aria-labelledby="program-trigger-9" [class.is-expanded]="expandedProgramIndex === 9" [attr.aria-hidden]="expandedProgramIndex !== 9" [inert]="expandedProgramIndex !== 9">
+              <div class="program-panel-inner"><div class="program-panel-content">
+                <p>{{ programs[9].description }}</p>
+              </div></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partners container" aria-labelledby="partners-title">
+  <h2 id="partners-title">Nuestros <span>convenios.</span></h2>
+  <ul class="partners-list">
+    <li><img src="/images/convenio-takiwasi.jpg" alt="Takiwasi" width="200" height="110" loading="lazy"><span>Takiwasi</span></li>
+    <li><img src="/images/convenio-ucv.png" alt="Universidad César Vallejo" width="200" height="110" loading="lazy"><span>Universidad César Vallejo</span></li>
+    <li><img src="/images/convenio-ecoselva.jpg" alt="Ecoselva" width="200" height="110" loading="lazy"><span>Ecoselva</span></li>
+    <li><img src="/images/convenio-unsm.png" alt="Universidad Nacional de San Martín" width="200" height="110" loading="lazy"><span>Universidad Nacional de San Martín</span></li>
+  </ul>
+</section>
+
+<section class="contact-section home-contact"><div class="container contact-grid"><div><p class="eyebrow light">TU FAMILIA, M&Aacute;S CERCA</p><h2>Conversemos sobre<br>su pr&oacute;ximo <span>gran paso.</span></h2><p>Consulta a Secretar&iacute;a sobre matr&iacute;cula, vacantes y vida escolar.</p><a routerLink="/contacto" class="button button-white">Cont&aacute;ctenos <svg><use href="#arrow"></use></svg></a></div><div class="home-location">
+  <iframe class="home-location-map" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1401.5270744250886!2d-76.35733432952186!3d-6.506846501032078!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x628e51017a28ffa0!2sI.E%20Virgen%20Dolorosa!5e0!3m2!1ses-419!2spe!4v1589581048169!5m2!1ses-419!2spe" title="Ubicaci&oacute;n de la I.E. Virgen Dolorosa en Google Maps" width="600" height="340" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <div class="home-location-details"><div class="home-contact-note"><strong>Carretera Chontamuyo km 2.5</strong><span>La Banda de Shilcayo &middot; Tarapoto</span></div><a class="home-map-link" href="https://www.google.com/maps?cid=7101702729196175264" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicaci&oacute;n en Google Maps (nueva pesta&ntilde;a)">Ver en Google Maps <svg aria-hidden="true"><use href="#pin"></use></svg></a></div>
+</div></div></section>

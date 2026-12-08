@@ -1,0 +1,22 @@
+<section class="directory-hero" aria-labelledby="directory-title">
+  <div class="container directory-hero-layout">
+    <div><p class="eyebrow">DIRECTORIO · COMUNIDAD EDUCATIVA</p><h1 id="directory-title">Nuestro <span>equipo docente.</span></h1><p class="directory-intro">Personas que enseñan, acompañan e inspiran a nuestra comunidad, cada día.</p></div>
+    <figure class="directory-hero-photo"><img src="/images/actualizacion/foto-6.jpg" alt="Ceremonia de acreditación institucional" width="1600" height="901" fetchpriority="high"><figcaption>Educar es acompañar cada logro.</figcaption></figure>
+  </div>
+</section>
+<section class="container directory-content" aria-label="Directorio de docentes">
+  <div class="directory-columns">
+    <section class="directory-panel" aria-labelledby="primary-staff-title">
+      <header class="directory-panel-heading"><div><h2 id="primary-staff-title">Primaria</h2><small>{{ primaryStaff.length }} docentes</small></div></header>
+      <ol class="directory-names">
+        @for (name of primaryStaff; track name; let index = $index) { <li><span class="staff-number" aria-hidden="true">{{ (index + 1).toString().padStart(2, '0') }}</span><span>{{ name }}</span></li> }
+      </ol>
+    </section>
+    <section class="directory-panel" aria-labelledby="secondary-staff-title">
+      <header class="directory-panel-heading"><div><h2 id="secondary-staff-title">Secundaria</h2><small>{{ secondaryStaff.length }} docentes</small></div></header>
+      <ol class="directory-names">
+        @for (name of secondaryStaff; track name; let index = $index) { <li><span class="staff-number" aria-hidden="true">{{ (index + 1).toString().padStart(2, '0') }}</span><span>{{ name }}</span></li> }
+      </ol>
+    </section>
+  </div>
+</section>

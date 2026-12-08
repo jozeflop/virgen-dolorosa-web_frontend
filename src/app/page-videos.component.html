@@ -1,0 +1,23 @@
+<section class="videos-hero" aria-labelledby="videos-title">
+  <div class="container videos-hero-layout">
+    <div class="videos-hero-copy">
+      <p class="eyebrow">VIDA ESCOLAR</p>
+      <h1 id="videos-title">Galería de videos</h1>
+      <p>Experiencias y aprendizajes de nuestra comunidad.</p>
+    </div>
+    <figure><img src="/images/actualizacion/foto-135.jpg" alt="Presentación musical en el Día del Logro" width="1600" height="901" fetchpriority="high"></figure>
+  </div>
+</section>
+<section class="section video-section">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">VIDEOTECA</p><h2>Historias que cobran <span>vida.</span></h2></div></div>
+    <div class="video-grid">
+      @for (video of videos; track $index) {
+        <article class="video-card">
+          <div class="video-cover"><video controls playsinline preload="none" [poster]="video.poster" [attr.aria-label]="video.title"><source [src]="video.src" type="video/mp4">Tu navegador no admite video. <a [href]="video.src">Descargar video</a></video></div>
+          <div class="video-copy"><small>VIDEOTECA</small><h3>{{ video.title }}</h3></div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

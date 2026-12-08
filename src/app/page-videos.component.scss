@@ -1,0 +1,34 @@
+:host { display: block; min-width: 0; }
+.videos-hero { padding: 48px 0; background: #edf6fb; }
+.videos-hero-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 64px; }
+.videos-hero-copy h1 { color: var(--navy); font-size: clamp(40px, 4.6vw, 66px); line-height: 1.12; letter-spacing: -2px; margin: 24px 0; }
+.videos-hero-copy > p:not(.eyebrow) { max-width: 440px; color: #526f89; font-size: 17px; line-height: 1.9; text-align: left; hyphens: none; }
+.videos-hero figure { margin: 0; }
+.videos-hero img { display: block; width: 100%; height: auto; max-height: 350px; object-fit: cover; object-position: center 40%; border-radius: 12px; }
+.video-section { padding: 60px 0 72px; background: #fff; }
+.video-card { border: 1px solid #dce7ef; box-shadow: 0 6px 24px #092d5907; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.video-cover { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #edf6fb; }
+.video-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.video-status { position: absolute; left: 16px; bottom: 16px; padding: 7px 12px; border-radius: 20px; background: #fffffff2; color: var(--navy); font-size: 11px; font-weight: 600; }
+.video-card > .video-copy { padding: 24px; }
+.video-card h3 { margin: 10px 0 0; line-height: 1.5; }
+@media (hover: hover) {
+  .video-card:hover { transform: translateY(-4px); border-color: #a2cde2; box-shadow: 0 12px 28px #092d5912; }
+  .video-card:hover img { transform: scale(1.025); }
+}
+@media (max-width: 850px) {
+  .videos-hero-layout { grid-template-columns: 1fr; gap: 28px; }
+  .videos-hero img { max-height: 320px; }
+}
+@media (max-width: 600px) {
+  .videos-hero { padding: 32px 0; }
+  .videos-hero-copy h1 { font-size: 40px; letter-spacing: -1.3px; }
+  .videos-hero img { height: 210px; }
+  .video-section { padding: 40px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-card, .video-cover img { transition: none; }
+  .video-card:hover, .video-card:hover img { transform: none; }
+}
+
+.video-cover video { display: block; width: 100%; height: 100%; object-fit: contain; background: #071c30; }
