@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-contact-page',
@@ -7,13 +7,40 @@ import { Component } from '@angular/core';
   styleUrl: './page-contact.component.scss',
 })
 export class ContactComponent {
-  formSubmitted = false;
-  validateAttachment(event: Event) { const input = event.target as HTMLInputElement; input.setCustomValidity((input.files?.[0]?.size ?? 0) > 5 * 1024 * 1024 ? 'El archivo debe pesar como máximo 5 MB.' : ''); }
+  readonly isSubmitting = signal(false);
+  readonly submissionState = signal<'idle' | 'success' | 'error'>('idle');
+  private readonly endpoint = '/api/api.php?resource=contact';
 
-  submitContact(event: Event) {
+  validateAttachment(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.setCustomValidity(file && file.size > 5 * 1024 * 1024 ? 'El archivo debe pesar 5 MB o menos.' : '');
+  }
+
+  async submitContact(event: Event) {
     event.preventDefault();
-    this.formSubmitted = true;
+    const form = event.currentTarget;
+    if (!(form instanceof HTMLFormElement) || this.isSubmitting() || !form.reportValidity()) return;
+
+    this.isSubmitting.set(true);
+    this.submissionState.set('idle');
+
+    try {
+      const response = await fetch(this.endpoint, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const result = await response.json().catch(() => null) as { ok?: boolean } | null;
+      if (!response.ok || result?.ok !== true) throw new Error('Contact request failed');
+
+      this.submissionState.set('success');
+      form.reset();
+    } catch {
+      this.submissionState.set('error');
+    } finally {
+      this.isSubmitting.set(false);
+    }
   }
 }
-
-

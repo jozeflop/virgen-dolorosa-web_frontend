@@ -22,7 +22,6 @@
 .lightbox-footer { background: #fff; border-top: 1px solid #e0eaf1; }
 .lightbox-footer h3 { color: var(--navy); }
 .lightbox-footer p { color: #526f89; text-align: left; hyphens: none; }
-.lightbox-footer small { color: #6c8195; }
 .lightbox-footer > button { background: #edf6fb; color: #007fae; border: 1px solid #d4e3ec; }
 .lightbox-footer > button, .lightbox-close { transition: background .2s; }
 .lightbox-footer > button:hover, .lightbox-close:hover { background: #dceef7; }
@@ -37,7 +36,6 @@
   .gallery-hero img { height: 210px; }
   .gallery-section { padding: 40px 0; }
   .lightbox-footer { gap: 10px; padding: 18px 12px; }
-  .lightbox-footer small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery-card, .gallery-card img, .lightbox button { transition: none; }

@@ -1,6 +1,6 @@
 <footer class="site-footer">
   <div class="footer-top">
-    <div class="container footer-grid">
+    <div class="container footer-grid" [class.footer-grid-no-contact]="isContactPage()">
       <div class="footer-brand-area">
         <a routerLink="/inicio" class="footer-brand">
           <span>
@@ -30,6 +30,7 @@
         </div>
       </div>
 
+      @if (!isContactPage()) {
       <div class="footer-contact">
         <h2>Cont&aacute;ctenos</h2>
         <a href="https://www.google.com/maps/search/?api=1&query=Institucion+Educativa+Virgen+Dolorosa+Banda+de+Shilcayo+Tarapoto" aria-label="Ver direcci&oacute;n en Google Maps">
@@ -45,6 +46,7 @@
           <span>vdsecretaria&#64;virgendolorosatarapoto.edu.pe</span>
         </a>
       </div>
+      }
     </div>
   </div>
 

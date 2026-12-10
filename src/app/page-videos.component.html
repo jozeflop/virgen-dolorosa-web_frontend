@@ -15,7 +15,7 @@
       @for (video of videos; track $index) {
         <article class="video-card">
           <div class="video-cover"><video controls playsinline preload="none" [poster]="video.poster" [attr.aria-label]="video.title"><source [src]="video.src" type="video/mp4">Tu navegador no admite video. <a [href]="video.src">Descargar video</a></video></div>
-          <div class="video-copy"><small>VIDEOTECA</small><h3>{{ video.title }}</h3></div>
+          <div class="video-copy"><h3>{{ video.title }}</h3><p>{{ video.caption }}</p></div>
         </article>
       }
     </div>

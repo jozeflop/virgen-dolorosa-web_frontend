@@ -5,7 +5,7 @@ Esta es la única versión del frontend. Las páginas HTML alternativas de la ra
 ## Desarrollo
 
 - Instalar: npm.cmd ci
-- Iniciar: npm.cmd start -- --host 127.0.0.1 --port 4200
+- Iniciar: nnpm.cmd start -- --host 127.0.0.1 --port 4200
 - Compilar: npm.cmd run build
 - Salida pública: dist/virgen-dolorosa-web/browser
 
@@ -23,6 +23,11 @@ Requisitos: Apache con mod_rewrite, mod_mime y permisos AllowOverride para las d
 
 ## Estado funcional
 
-El contenido es local. La API PHP/MySQL del proyecto backend está conservada, pero todavía no es consumida por Angular. El formulario de contacto valida localmente y **no envía datos ni adjuntos**. La interfaz informa que es una demostración. Esta limpieza no implementa integración con correo ni base de datos.
-
+El formulario de contacto envia los datos y adjuntos al endpoint PHP del backend. El correo se remite a la cuenta institucional cuando PHP `mail()` esta disponible y correctamente configurado en cPanel. Las demas secciones mantienen su contenido local.
 Los archivos originales de fotos y videos siguen fuera del frontend. ASSET-SOURCES.md conserva la trazabilidad histórica, incluidas referencias documentales a recursos retirados que ya no se distribuyen.
+
+
+## Formulario de contacto en local
+
+Inicia primero la API PHP desde el backend: php -S 127.0.0.1:8080 -t public public/router.php. Luego ejecuta
+npm.cmd start; el frontend ya tiene un proxy local para /api. Para enviar correo desde local, PHP debe tener un transporte de correo configurado. En cPanel se usa mail() y la cuenta institucional.
